@@ -9,7 +9,7 @@ app = FastAPI(title="Remote Learning Platform MVP")
 
 #Register router
 app.include_router(auth.router, prefix="/auth", tags=["Auth"])
-app.include_router(material.router, prefix="/materials", tags=["Materials"])
+app.include_router(material.router, tags=["Materials"])
 app.include_router(assignment.router, prefix="/assignments", tags=["Assignments"])
 app.include_router(submission.router, prefix="/submissions", tags=["Submissions"])
 

@@ -34,7 +34,7 @@ def fetch_data(endpoint, cache_name):
 # UI
 st.set_page_config(page_title="Remote Learning Platform", page_icon="🎓", layout="wide")
 st.sidebar.title("📚 Menu")
-page = st.sidebar.radio(["🏠Home", "📖Materials", "📝Assignments", "📤Submission"])
+page = st.sidebar.radio("Select",["🏠Home", "📖Materials", "📝Assignments", "📤Submission"])
 
 
 # Home
@@ -47,26 +47,24 @@ if page == "🏠Home":
 elif page == "📖Materials":
     st.title("📖 Materials Upload")
 
-    title = st.text_input("Material Title")
-    description = st.text_area("Description (optional)")
+    #title = st.text_input("Material Title")
+    #description = st.text_area("Description (optional)")
     uploaded_file = st.file_uploader("Upload file", type=["pdf"])
 
     if st.button("Uplaod material"):
-        if not (title and uploaded_file):
-            st.warning("Enter file name and upload a file.")
-        else:
-            try:
-                res = requests.post(
-                    f"{API_BASE}/materials/upload",
-                    files={"file": (uploaded_file.name, uploaded_file, uploaded_file.type)}
-                )
-                if res.status_code == 200:
-                    st.success("Success! File uploaded.")
-                    st.json(res.json())  #Return Supabase URL
-                else:
-                    st.error(f"Failed. Status: {res.status_code}")
-            except Exception as e:
-                st.error(f"Error: {e}")
+        #if not (title and uploaded_file):
+        #    st.warning("Enter file name and upload a file.")
+        #else:
+        try:
+            res = requests.post(f"{API_BASE}/materials/upload", files={"file": uploaded_file})
+
+            if res.status_code == 200:
+                st.success("Success! File uploaded.")
+                st.json(res.json())  #Return Supabase URL
+            else:
+                st.error(f"Failed. Status: {res.status_code}")
+        except Exception as e:
+            st.error(f"Error: {e}")
 
 
     st.write("---")
