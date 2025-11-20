@@ -3,9 +3,11 @@ import requests
 import json
 import os
 
-# Render FastAPI URL
+#Render FastAPI URL
 API_BASE = "https://cmsc205-remote-learning-platform.onrender.com"
 
+#Cache function
+#Unmodified
 CACHE_DIR = "cache"
 os.makedirs(CACHE_DIR, exist_ok=True)
 
@@ -14,7 +16,7 @@ CACHE_FILES = {
     "assignments": os.path.join(CACHE_DIR, "assignments.json"),
 }
 
-# Fetch function
+#Fetch function
 def fetch_data(endpoint, cache_name):
     cache_path = CACHE_FILES[cache_name]
     try:
@@ -31,19 +33,19 @@ def fetch_data(endpoint, cache_name):
     return []
 
 
-# UI
+#UI
 st.set_page_config(page_title="Remote Learning Platform", page_icon="🎓", layout="wide")
 st.sidebar.title("📚 Menu")
 page = st.sidebar.radio("Select",["🏠Home", "📖Materials", "📝Assignments", "📤Submission"])
 
 
-# Home
+#Home
 if page == "🏠Home":
     st.title("🎓 Remote Learning Platform")
     st.write("Welcome to the Remote Learning Platform!")
 
 
-# Materials Upload
+#Materials Upload
 elif page == "📖Materials":
     st.title("📖 Materials Upload")
 
@@ -55,16 +57,21 @@ elif page == "📖Materials":
         #if not (title and uploaded_file):
         #    st.warning("Enter file name and upload a file.")
         #else:
-        try:
-            res = requests.post(f"{API_BASE}/materials/upload", files={"file": uploaded_file})
-
-            if res.status_code == 200:
-                st.success("Success! File uploaded.")
-                st.json(res.json())  #Return Supabase URL
+            if uploaded_file is None:
+                st.warning("Please upload a file.")
             else:
-                st.error(f"Failed. Status: {res.status_code}")
-        except Exception as e:
-            st.error(f"Error: {e}")
+                #res = requests.post(f"{API_BASE}/materials/upload",files={"file": uploaded_file})
+                try:
+                    res = requests.post(f"{API_BASE}/materials/upload", files={"file": uploaded_file})
+
+                    if res.status_code == 200:
+                        st.success("Success! File uploaded.")
+                        st.json(res.json())  #Return Supabase URL
+                    else:
+                        st.error(f"Failed. Status: {res.status_code}")
+                        
+                except Exception as e:
+                    st.error(f"Error: {e}")
 
 
     st.write("---")
@@ -83,7 +90,8 @@ elif page == "📖Materials":
 
 
 
-# Assignments view
+#Assignments view
+#Unmodified
 elif page == "📝Assignments":
     st.title("📝 Assignments")
     assignments = fetch_data("assignments", "assignments")
@@ -95,7 +103,8 @@ elif page == "📝Assignments":
         st.warning("No assignments found")
 
 
-# Submissions
+#Submissions
+#Unmodified
 elif page == "📤Submission":
     st.title("📤 Submit Assignment")
 
