@@ -1,4 +1,4 @@
-from sqlalchemy import Column, Integer, String, ForeignKey, Text, DateTime
+from sqlalchemy import Column, Integer, String, ForeignKey, Text, DateTime, Boolean
 from sqlalchemy.orm import relationship
 from datetime import datetime
 #db is a file name
@@ -30,7 +30,8 @@ class Assignment(Base):
 
     teacher = relationship("User", back_populates="assignments")
     submissions = relationship("Submission", back_populates="assignment")
-
+    #Quiz
+    quizzes = relationship("Quiz", back_populates="assignment", cascade="all, delete-orphan")
 
 class Submission(Base):
     __tablename__ = "submissions"
